@@ -89,7 +89,7 @@ function renderAbout(data) {
   document.title = `${data.name} | ${data.role}`;
   document.getElementById("brand-name").textContent = data.name;
   document.getElementById("hero-name").textContent = data.name;
-  document.getElementById("hero-eyebrow").textContent = data.role;
+  document.getElementById("hero-eyebrow").remove();
   document.getElementById("hero-contact").textContent = `${data.location}  |  ${data.phone}  |  ${data.email}`;
   document.getElementById("executive-profile").textContent = data.executiveProfile;
   document.getElementById("education-school").textContent = data.education.school;
