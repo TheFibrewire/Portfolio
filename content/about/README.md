@@ -6,11 +6,11 @@ Edit `content.json` to change the About page.
 - `executiveProfile` — long profile paragraph.
 - `phone`, `email` — contact line shown under the name.
 - `profilePicture` — path to the image. The default is `assets/profile-picture/profile-picture.png`.
-- `education` — degree and school.
 - `responsibilities` — array of roles. Duplicate an object to add another role.
 - `header` — exact resume line for each role and period.
+- `education` — degree and school.
 - `awards` — array of exact recognition lines. Duplicate an object to add another award.
 
-The Download resume PDF button generates a PDF from this JSON. Do not maintain a separate resume PDF.
+The About website and Download resume PDF follow the resume order: Executive Profile, Current Responsibilities, Education, Recognition & Awards.
 
 Keep valid JSON: double quotes, commas between objects and no trailing comma.

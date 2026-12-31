@@ -14,6 +14,10 @@ tabs.forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)
 document.querySelectorAll("[data-tab-target]").forEach(button => {
   button.addEventListener("click", () => showTab(button.dataset.tabTarget));
 });
+document.querySelector(".brand").addEventListener("click", event => {
+  event.preventDefault();
+  showTab("about");
+});
 
 function escapeHTML(value) {
   const element = document.createElement("div");
@@ -31,7 +35,6 @@ function renderAbout(data) {
   aboutData = data;
   document.title = `${data.name} | ${data.role}`;
   document.getElementById("brand-name").textContent = data.name;
-  document.getElementById("brand-role").textContent = data.role;
   document.getElementById("hero-name").textContent = data.name;
   document.getElementById("hero-eyebrow").textContent = data.role;
   document.getElementById("hero-contact").textContent = `${data.location}  |  ${data.phone}  |  ${data.email}`;
@@ -88,7 +91,6 @@ function downloadResume() {
   };
 
   section("Executive Profile", aboutData.executiveProfile);
-  section("Education", `${aboutData.education.degree}\n${aboutData.education.school}`);
   doc.setFont("helvetica", "bold");
   y = addPDFText(doc, "Current Responsibilities", left, y, width, lineHeight) + 8;
   aboutData.responsibilities.forEach(item => {
@@ -105,6 +107,7 @@ function downloadResume() {
     });
     y += 8;
   });
+  section("Education", `${aboutData.education.degree}\n${aboutData.education.school}`);
   doc.setFont("helvetica", "bold");
   y = addPDFText(doc, "Recognition & Awards", left, y, width, lineHeight) + 8;
   doc.setFont("helvetica", "normal");

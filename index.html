@@ -10,8 +10,8 @@
 <body>
   <header class="site-header">
     <a class="brand" href="#about" aria-label="Go to About section">
+      <span class="brand-logo"><img id="site-logo" src="assets/logo/logo.svg" alt="Site logo"></span>
       <span id="brand-name">Abraham Dipin Jacob</span>
-      <small id="brand-role">Senior Advanced UX Designer</small>
     </a>
     <nav aria-label="Main navigation">
       <button class="nav-link active" data-tab="about">About</button>
@@ -30,6 +30,8 @@
           <div class="hero-actions">
             <button id="resume-download" class="button primary" type="button">Download resume PDF</button>
             <button class="button secondary" data-tab-target="my-works">View my works</button>
+            <a class="button secondary" href="https://github.com/TheFibrewire" target="_blank" rel="noopener">GitHub</a>
+            <a class="button secondary" href="https://www.behance.net/abramjacob" target="_blank" rel="noopener">Behance</a>
           </div>
         </div>
         <div class="portrait">
@@ -45,20 +47,20 @@
         <p id="executive-profile" class="profile-copy"></p>
       </section>
 
-      <section class="about-content" aria-labelledby="education-title">
-        <div>
-          <p class="eyebrow">Education</p>
-          <h2 id="education-title">Master of Design</h2>
-          <p id="education-school"></p>
-        </div>
-      </section>
-
       <section class="about-content" aria-labelledby="experience-title">
         <div class="section-heading">
           <p class="eyebrow">Current responsibilities</p>
           <h2 id="experience-title">Experience</h2>
         </div>
         <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section class="about-content" aria-labelledby="education-title">
+        <div>
+          <p class="eyebrow">Education</p>
+          <h2 id="education-title">Master of Design</h2>
+          <p id="education-school"></p>
+        </div>
       </section>
 
       <section class="about-content" aria-labelledby="awards-title">
@@ -79,6 +81,16 @@
         <p id="works-intro">A growing collection of UX strategy, product design and enterprise experience work.</p>
       </div>
       <div id="project-grid" class="project-grid"></div>
+      <section class="profile-links" aria-labelledby="profiles-title">
+        <div>
+          <p class="eyebrow">Profiles</p>
+          <h2 id="profiles-title">More of my work</h2>
+        </div>
+        <div class="profile-link-actions">
+          <a class="button secondary" href="https://github.com/TheFibrewire" target="_blank" rel="noopener">GitHub</a>
+          <a class="button secondary" href="https://www.behance.net/abramjacob" target="_blank" rel="noopener">Behance</a>
+        </div>
+      </section>
     </section>
 
     <section id="contact" class="tab-panel" aria-labelledby="contact-title">

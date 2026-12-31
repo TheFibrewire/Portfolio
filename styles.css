@@ -35,19 +35,25 @@ button, a { font: inherit; }
   backdrop-filter: blur(14px);
 }
 .brand {
-  display: grid;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--text);
   font-weight: 800;
   line-height: 1.2;
   text-decoration: none;
 }
-.brand small {
-  color: var(--muted);
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
+.brand-logo {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  background: #202924;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .nav-link {
   padding: 8px 13px;
@@ -217,6 +223,16 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .project-source { color: #cad2ce; font-size: .9rem; }
 .project-action { margin-top: auto; padding-top: 22px; color: var(--accent); font-weight: 800; }
 .project-open:hover img { opacity: .88; }
+.profile-links {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 clamp(24px, 7vw, 112px) 72px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.profile-link-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .contact-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -307,5 +323,6 @@ footer {
   .experience { grid-template-columns: 1fr; gap: 8px; }
   .page-heading { align-items: flex-start; flex-direction: column; padding-top: 60px; }
   .project-grid { grid-template-columns: 1fr; }
+  .profile-links { align-items: flex-start; flex-direction: column; }
   .contact-layout { padding-top: 70px; }
 }

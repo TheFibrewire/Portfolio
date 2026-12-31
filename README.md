@@ -23,6 +23,10 @@ Open the `README.md` inside each folder for exact field instructions.
 
 Replace `assets/profile-picture/profile-picture.png` with your photo, or add a JPG/PNG and update `profilePicture` in `content/about/content.json`.
 
+## Header logo
+
+The header logo container uses `assets/logo/logo.svg`. Replace that file or update the `src` in `index.html`.
+
 ## Resume PDF
 
 The Download resume PDF button generates the PDF directly from `content/about/content.json`. Edit the About JSON and the website and downloaded PDF use the same text.
