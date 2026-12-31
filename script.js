@@ -21,13 +21,7 @@ function projectSlug(project) {
 }
 
 function showProjectPage(project, pushHistory = true) {
-  document.getElementById("project-page-type").textContent = project.type;
-  document.getElementById("project-page-title").textContent = project.title;
-  document.getElementById("project-page-source").textContent = project.source;
-  document.getElementById("project-page-description").textContent = project.description;
-  const cover = document.getElementById("project-page-cover");
-  cover.src = project.thumbnail;
-  cover.alt = `${project.title} project cover`;
+  projectDialog.setAttribute("aria-label", `${project.title} design document`);
   if (pushHistory) history.pushState(null, "", `#project/${projectSlug(project)}`);
   projectDialog.showModal();
   if (typeof projectClosePopover.showPopover === "function") projectClosePopover.showPopover();
