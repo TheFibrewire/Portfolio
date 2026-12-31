@@ -93,6 +93,21 @@
       </section>
     </section>
 
+    <section id="project-page" class="tab-panel project-page" aria-labelledby="project-page-title">
+      <div class="project-page-toolbar">
+        <button id="project-back" class="button secondary" type="button">← Back to My Works</button>
+      </div>
+      <div class="project-page-header">
+        <p id="project-page-type" class="dialog-type"></p>
+        <h1 id="project-page-title"></h1>
+        <p id="project-page-source" class="dialog-source"></p>
+        <p id="project-page-description" class="dialog-description"></p>
+      </div>
+      <img id="project-page-cover" class="project-page-cover" alt="">
+      <h2 class="document-heading">Full design document</h2>
+      <div id="document-pages" class="document-pages" aria-label="Full project design document"></div>
+    </section>
+
     <section id="contact" class="tab-panel" aria-labelledby="contact-title">
       <div class="contact-layout">
         <div>
@@ -108,19 +123,6 @@
   <footer>
     <p>© <span id="year"></span> <span id="footer-name">Abraham Dipin Jacob</span></p>
   </footer>
-
-  <dialog id="project-dialog" class="project-dialog document-dialog">
-    <button id="dialog-close" class="dialog-close" aria-label="Close project details">×</button>
-    <div class="dialog-header">
-      <p id="dialog-type" class="dialog-type"></p>
-      <h2 id="dialog-title"></h2>
-      <p id="dialog-source" class="dialog-source"></p>
-      <p id="dialog-description" class="dialog-description"></p>
-    </div>
-    <img id="dialog-cover" class="dialog-cover" alt="">
-    <h3 class="document-heading">Full design document</h3>
-    <div id="document-pages" class="document-pages" aria-label="Full project design document"></div>
-  </dialog>
 
   <script src="assets/vendor/pdfjs/pdf.min.js?v=20261231-1222"></script>
   <script src="assets/vendor/jspdf/jspdf.umd.min.js?v=20261231-1222"></script>

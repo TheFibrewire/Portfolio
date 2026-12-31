@@ -2,9 +2,10 @@
   "introduction": "A growing collection of UX strategy, product design and enterprise experience work.",
   "projects": [
     {
+      "slug": "ai-assisted-alarm-guidance",
       "title": "AI Assisted Alarm Guidance",
-      "type": "UX / Product Design Specification",
-      "thumbnail": "assets/my works/AI Assisted Alarm Guidance/thumbnail.svg",
+      "type": "UX / AI / Enterprise Experience",
+      "thumbnail": "assets/my works/AI Assisted Alarm Guidance/ia-wbn-experion-pks-2880-x-1440-px.png",
       "documentPdf": "assets/my works/AI Assisted Alarm Guidance/Alarm_Assistance_UX_Design_Documentation.pdf",
       "description": "An evidence-led UX framework that converts configured plant data and historical alarm episodes into reviewed, explainable Alarm Assistance for the Console Operator.",
       "source": "Honeywell Experion / Alarm Assistance"
