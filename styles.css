@@ -266,21 +266,14 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
   display: flex;
   justify-content: space-between;
   gap: 12px;
-<<<<<<< HEAD
-  width: min(calc(100% - 48px), 900px);
+  width: min(calc(100% - 32px), 1400px);
   margin: 0 auto;
   padding: 28px 0;
-=======
-  padding: 28px clamp(24px, 7vw, 112px);
->>>>>>> 0da2586240ebaf85ed319d3dfe35f12e3315c73f
   border-bottom: 1px solid var(--line);
 }
 .project-page-header {
-  max-width: 900px;
-<<<<<<< HEAD
+  max-width: 1400px;
   margin: 0 auto;
-=======
->>>>>>> 0da2586240ebaf85ed319d3dfe35f12e3315c73f
   padding: 56px clamp(24px, 7vw, 112px) 34px;
 }
 .project-page-header h1 {
@@ -288,11 +281,7 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 }
 .project-page-cover {
   display: block;
-<<<<<<< HEAD
-  width: min(calc(100% - 48px), 900px);
-=======
-  width: calc(100% - clamp(48px, 14vw, 224px));
->>>>>>> 0da2586240ebaf85ed319d3dfe35f12e3315c73f
+  width: min(calc(100% - 32px), 1400px);
   height: auto;
   margin: 0 auto;
   object-fit: contain;
@@ -319,12 +308,8 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
   font-size: 1.02rem;
 }
 .document-heading {
-<<<<<<< HEAD
-  width: min(calc(100% - 48px), 900px);
+  width: min(calc(100% - 32px), 1400px);
   margin: 34px auto 0;
-=======
-  margin: 34px clamp(24px, 7vw, 112px) 0;
->>>>>>> 0da2586240ebaf85ed319d3dfe35f12e3315c73f
   font-size: 1.25rem;
 }
 .document-error {
@@ -337,12 +322,8 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .document-pages {
   display: grid;
   gap: 20px;
-<<<<<<< HEAD
-  width: min(calc(100% - 48px), 900px);
+  width: min(calc(100% - 32px), 1400px);
   margin: 24px auto 0;
-=======
-  margin: 24px clamp(24px, 7vw, 112px) 0;
->>>>>>> 0da2586240ebaf85ed319d3dfe35f12e3315c73f
   user-select: none;
 }
 .document-pages canvas {

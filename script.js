@@ -164,7 +164,7 @@ async function renderProjectPDF(project) {
     const pdfjsLib = window.pdfjsLib;
     const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const pageWidth = Math.min(document.getElementById("document-pages").clientWidth, 900);
+    const pageWidth = Math.min(document.getElementById("document-pages").clientWidth, 1400);
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);
       const baseViewport = page.getViewport({ scale: 1 });
