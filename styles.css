@@ -322,8 +322,34 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
   display: grid;
   gap: 20px;
   width: min(calc(100% - 32px), 1400px);
+  min-height: 200px;
   margin: 24px auto 0;
   user-select: none;
+}
+.document-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.document-spinner {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: document-spin .8s linear infinite;
+}
+@keyframes document-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .document-spinner { animation-duration: 1.8s; }
 }
 .document-pages canvas {
   display: block;

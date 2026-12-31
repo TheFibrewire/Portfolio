@@ -167,13 +167,14 @@ document.getElementById("resume-download").addEventListener("click", downloadRes
 
 async function renderProjectPDF(project) {
   const pages = document.getElementById("document-pages");
-  pages.innerHTML = "";
+  pages.innerHTML = `<p class="document-loading" role="status" aria-live="polite"><span class="document-spinner" aria-hidden="true"></span><span>Loading PDF...</span></p>`;
 
   try {
     if (!window.pdfjsLib) throw new Error("PDF.js could not be loaded.");
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.js";
     const pdfjsLib = window.pdfjsLib;
     const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
+    pages.innerHTML = "";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pageWidth = Math.min(document.getElementById("document-pages").clientWidth, 1400);
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
