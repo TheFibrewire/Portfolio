@@ -1,13 +1,48 @@
 const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
-const dialog = document.getElementById("project-dialog");
 let aboutData;
+let worksData;
 
 function showTab(tabName) {
   tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === tabName));
   panels.forEach(panel => panel.classList.toggle("active", panel.id === tabName));
   history.replaceState(null, "", `#${tabName}`);
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function slugify(value) {
+  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function projectSlug(project) {
+  return project.slug || slugify(project.title);
+}
+
+function showProjectPage(project, pushHistory = true) {
+  tabs.forEach(tab => tab.classList.remove("active"));
+  panels.forEach(panel => panel.classList.toggle("active", panel.id === "project-page"));
+  document.getElementById("project-page-type").textContent = project.type;
+  document.getElementById("project-page-title").textContent = project.title;
+  document.getElementById("project-page-source").textContent = project.source;
+  document.getElementById("project-page-description").textContent = project.description;
+  const cover = document.getElementById("project-page-cover");
+  cover.src = project.thumbnail;
+  cover.alt = `${project.title} project cover`;
+  if (pushHistory) history.pushState(null, "", `#project/${projectSlug(project)}`);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderProjectPDF(project);
+}
+
+function routeFromHash() {
+  const hash = location.hash.slice(1);
+  if (hash.startsWith("project/")) {
+    const slug = hash.slice(8);
+    const project = worksData?.projects.find(item => projectSlug(item) === slug);
+    if (project) showProjectPage(project, false);
+    else showTab("my-works");
+    return;
+  }
+  if (["about", "my-works", "contact"].includes(hash)) showTab(hash);
 }
 
 tabs.forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
@@ -119,17 +154,9 @@ function downloadResume() {
 
 document.getElementById("resume-download").addEventListener("click", downloadResume);
 
-async function openProject(project) {
-  document.getElementById("dialog-title").textContent = project.title;
-  document.getElementById("dialog-type").textContent = project.type;
-  document.getElementById("dialog-source").textContent = project.source;
-  document.getElementById("dialog-description").textContent = project.description;
-  const cover = document.getElementById("dialog-cover");
-  cover.src = project.thumbnail;
-  cover.alt = `${project.title} project cover`;
+async function renderProjectPDF(project) {
   const pages = document.getElementById("document-pages");
   pages.innerHTML = "";
-  dialog.showModal();
 
   try {
     if (!window.pdfjsLib) throw new Error("PDF.js could not be loaded.");
@@ -157,6 +184,7 @@ async function openProject(project) {
 }
 
 function renderWorks(data) {
+  worksData = data;
   document.getElementById("works-intro").textContent = data.introduction;
   const grid = document.getElementById("project-grid");
   grid.innerHTML = data.projects.map((project, index) => `
@@ -167,12 +195,12 @@ function renderWorks(data) {
         <h2>${escapeHTML(project.title)}</h2>
         <span class="project-source">${escapeHTML(project.source)}</span>
         <p>${escapeHTML(project.description)}</p>
-        <span class="project-action">View full design document →</span>
+        <span class="project-action">View →</span>
       </button>
     </article>
   `).join("");
   grid.querySelectorAll(".project-open").forEach(button => {
-    button.addEventListener("click", () => openProject(data.projects[Number(button.dataset.project)]));
+    button.addEventListener("click", () => showProjectPage(data.projects[Number(button.dataset.project)]));
   });
 }
 
@@ -188,11 +216,12 @@ function renderContact(data) {
   }).join("");
 }
 
-document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
-  if (event.target === dialog) dialog.close();
-});
 document.getElementById("document-pages").addEventListener("contextmenu", event => event.preventDefault());
+document.getElementById("project-back").addEventListener("click", () => {
+  history.pushState(null, "", "#my-works");
+  showTab("my-works");
+});
+window.addEventListener("hashchange", routeFromHash);
 
 async function initialize() {
   try {
@@ -204,6 +233,7 @@ async function initialize() {
     renderAbout(about);
     renderWorks(works);
     renderContact(contact);
+    routeFromHash();
   } catch (error) {
     console.error(error);
     document.getElementById("hero-contact").textContent = "Content could not be loaded. Serve the site through GitHub Pages or a local web server.";
@@ -211,7 +241,5 @@ async function initialize() {
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
-const initialTab = location.hash.slice(1);
-if (["about", "my-works", "contact"].includes(initialTab)) showTab(initialTab);
 initialize();
 
