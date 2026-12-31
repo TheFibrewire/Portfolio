@@ -1,0 +1,55 @@
+{
+  "name": "Abraham Dipin Jacob",
+  "role": "Senior Advanced UX Designer",
+  "location": "Bengaluru, India",
+  "introduction": "Enterprise UX leader with 11+ years of experience driving multi-year product strategy, workflow simplification and platform design for complex systems.",
+  "executiveProfile": "Enterprise UX leader with 11+ years of experience driving multi-year product strategy, workflow simplification and platform design for complex systems. Proven success aligning Product, Architecture and Engineering to scale telemetry-led design, streamline friction-heavy workflows and leverage AI to elevate enterprise adoption and customer confidence.",
+  "profilePicture": "assets/profile-picture/profile-picture.svg",
+  "resumePdf": "assets/about/abraham_dipin_jacob_resume.pdf",
+  "education": {
+    "degree": "Master of Design (M.Des)",
+    "school": "National Institute of Design (NID), Ahmedabad"
+  },
+  "responsibilities": [
+    {
+      "period": "2019 – Present",
+      "role": "Senior Advanced UX Designer",
+      "organization": "Honeywell Technologies",
+      "location": "Bengaluru, India",
+      "items": [
+        "Define and execute end-to-end UX product strategy across Honeywell's Process Automation suite, reducing cognitive load and simplifying mission-critical operator workflows.",
+        "Spearhead UX strategy with an AI-augmented UX workflow and automated pipeline using custom AI agents capable of generating working applications from UX specifications and requirements.",
+        "Mentor and direct a high-performing design team while delivering company-wide UX and AI-design training programs.",
+        "Lead global customer site visits, stakeholder UX workshops, Factory Acceptance Testing and Site Acceptance Testing."
+      ]
+    },
+    {
+      "period": "2016 – 2019",
+      "role": "Senior UX Designer",
+      "organization": "Cognizant",
+      "location": "Client teams on-site",
+      "items": [
+        "Collaborated closely with client teams on-site to design end-to-end UX/UI workflows.",
+        "Transformed business requirements into user-friendly digital products."
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Customer Delight Award",
+      "organization": "Honeywell · Experion Operations Assistant, ADNOC Autonomous AI Handler"
+    },
+    {
+      "title": "Best Machine Learning Platform",
+      "organization": "Honeywell · HALO Operator Advisor"
+    },
+    {
+      "title": "Technical Achievement Award",
+      "organization": "Honeywell · HALO Operator Advisor"
+    },
+    {
+      "title": "Best Use of VR in Industrial Platform",
+      "organization": "Honeywell · Immersive Field Simulator"
+    }
+  ]
+}

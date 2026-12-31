@@ -1,0 +1,20 @@
+{
+  "introduction": "For collaboration, UX conversations or project enquiries.",
+  "items": [
+    {
+      "label": "Email",
+      "type": "email",
+      "value": "abraham.jacob7@gmail.com"
+    },
+    {
+      "label": "Phone",
+      "type": "phone",
+      "value": "+91 8296576843"
+    },
+    {
+      "label": "Location",
+      "type": "text",
+      "value": "Bengaluru, India"
+    }
+  ]
+}

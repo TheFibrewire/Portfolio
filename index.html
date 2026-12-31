@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio for Abraham Dipin Jacob">
+  <title>Abraham Dipin Jacob | UX Designer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#about" aria-label="Go to About section">
+      <span id="brand-name">Abraham Dipin Jacob</span>
+      <small id="brand-role">Senior Advanced UX Designer</small>
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-tab="about">About</button>
+      <button class="nav-link" data-tab="my-works">My Works</button>
+      <button class="nav-link" data-tab="contact">Contact</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="tab-panel active" aria-labelledby="about-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">Senior Advanced UX Designer</p>
+          <h1 id="about-title"><span id="hero-name">Abraham Dipin Jacob</span></h1>
+          <p id="hero-location" class="location"></p>
+          <p id="intro-text" class="lead"></p>
+          <div class="hero-actions">
+            <a id="resume-download" class="button primary" href="assets/about/abraham_dipin_jacob_resume.pdf" download>Download resume PDF</a>
+            <button class="button secondary" data-tab-target="my-works">View my works</button>
+          </div>
+        </div>
+        <div class="portrait">
+          <img id="profile-image" src="assets/profile-picture/profile-picture.svg" alt="Profile picture">
+        </div>
+      </div>
+
+      <section class="about-content" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <p class="eyebrow">Profile</p>
+          <h2 id="profile-title">Executive profile</h2>
+        </div>
+        <p id="executive-profile" class="profile-copy"></p>
+      </section>
+
+      <section class="about-content split-section" aria-labelledby="education-title">
+        <div>
+          <p class="eyebrow">Education</p>
+          <h2 id="education-title">Master of Design</h2>
+          <p id="education-school"></p>
+        </div>
+        <div>
+          <p class="eyebrow">Recognition</p>
+          <div id="awards-list" class="award-list"></div>
+        </div>
+      </section>
+
+      <section class="about-content" aria-labelledby="experience-title">
+        <div class="section-heading">
+          <p class="eyebrow">Current responsibilities</p>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <div id="experience-list" class="timeline"></div>
+      </section>
+    </section>
+
+    <section id="my-works" class="tab-panel" aria-labelledby="works-title">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h1 id="works-title">My Works</h1>
+        </div>
+        <p id="works-intro">A growing collection of UX strategy, product design and enterprise experience work.</p>
+      </div>
+      <div id="project-grid" class="project-grid"></div>
+    </section>
+
+    <section id="contact" class="tab-panel" aria-labelledby="contact-title">
+      <div class="contact-layout">
+        <div>
+          <p class="eyebrow">Get in touch</p>
+          <h1 id="contact-title">Contact</h1>
+          <p id="contact-intro">For collaboration, UX conversations or project enquiries.</p>
+        </div>
+        <div id="contact-list" class="contact-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> <span id="footer-name">Abraham Dipin Jacob</span></p>
+  </footer>
+
+  <dialog id="project-dialog" class="project-dialog">
+    <button id="dialog-close" class="dialog-close" aria-label="Close project details">×</button>
+    <img id="dialog-thumbnail" alt="">
+    <p id="dialog-source" class="dialog-source"></p>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-description"></p>
+    <ul id="dialog-highlights"></ul>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
