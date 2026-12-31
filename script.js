@@ -2,6 +2,7 @@ const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
 let aboutData;
 let worksData;
+const projectDialog = document.getElementById("project-dialog");
 
 function showTab(tabName) {
   tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === tabName));
@@ -19,8 +20,6 @@ function projectSlug(project) {
 }
 
 function showProjectPage(project, pushHistory = true) {
-  tabs.forEach(tab => tab.classList.remove("active"));
-  panels.forEach(panel => panel.classList.toggle("active", panel.id === "project-page"));
   document.getElementById("project-page-type").textContent = project.type;
   document.getElementById("project-page-title").textContent = project.title;
   document.getElementById("project-page-source").textContent = project.source;
@@ -29,8 +28,14 @@ function showProjectPage(project, pushHistory = true) {
   cover.src = project.thumbnail;
   cover.alt = `${project.title} project cover`;
   if (pushHistory) history.pushState(null, "", `#project/${projectSlug(project)}`);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  projectDialog.showModal();
   renderProjectPDF(project);
+}
+
+function closeProject() {
+  if (projectDialog.open) projectDialog.close();
+  history.replaceState(null, "", "#my-works");
+  showTab("my-works");
 }
 
 function routeFromHash() {
@@ -38,11 +43,18 @@ function routeFromHash() {
   if (hash.startsWith("project/")) {
     const slug = hash.slice(8);
     const project = worksData?.projects.find(item => projectSlug(item) === slug);
-    if (project) showProjectPage(project, false);
+    if (project) {
+      tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === "my-works"));
+      panels.forEach(panel => panel.classList.toggle("active", panel.id === "my-works"));
+      showProjectPage(project, false);
+    }
     else showTab("my-works");
     return;
   }
-  if (["about", "my-works", "contact"].includes(hash)) showTab(hash);
+  if (["about", "my-works", "contact"].includes(hash)) {
+    if (projectDialog.open) projectDialog.close();
+    showTab(hash);
+  }
 }
 
 tabs.forEach(tab => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
@@ -221,9 +233,13 @@ function renderContact(data) {
 }
 
 document.getElementById("document-pages").addEventListener("contextmenu", event => event.preventDefault());
-document.getElementById("project-back").addEventListener("click", () => {
-  history.pushState(null, "", "#my-works");
-  showTab("my-works");
+document.getElementById("project-close").addEventListener("click", closeProject);
+projectDialog.addEventListener("click", event => {
+  if (event.target === projectDialog) closeProject();
+});
+projectDialog.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeProject();
 });
 window.addEventListener("hashchange", routeFromHash);
 

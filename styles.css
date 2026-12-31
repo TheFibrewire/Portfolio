@@ -259,17 +259,37 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .contact-list span { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .contact-list strong { margin-top: 5px; font-size: 1.15rem; }
 .project-page {
-  padding-bottom: 72px;
-  background: var(--panel);
-}
-.project-page-toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   width: min(calc(100% - 32px), 1400px);
-  margin: 0 auto;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 0 0 72px;
+  overflow-y: auto;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.project-page::backdrop {
+  background: rgba(0, 0, 0, .78);
+}
+.project-close {
+  position: sticky;
+  top: 14px;
+  z-index: 2;
+  display: block;
+  width: 38px;
+  height: 38px;
+  margin: 14px 14px -52px auto;
+  color: var(--text);
+  background: #253029;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+.project-close:hover {
+  background: #34443b;
 }
 .project-page-header {
   max-width: 1400px;
@@ -352,7 +372,6 @@ footer {
   .experience { grid-template-columns: 1fr; gap: 8px; }
   .page-heading { align-items: flex-start; flex-direction: column; padding-top: 60px; }
   .project-grid { grid-template-columns: 1fr; }
-  .project-page-toolbar { align-items: flex-start; flex-direction: column; }
   .project-page-cover { width: calc(100% - 48px); }
   .profile-links { align-items: flex-start; flex-direction: column; }
   .contact-layout { padding-top: 70px; }
