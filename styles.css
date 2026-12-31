@@ -274,8 +274,9 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
   background: rgba(0, 0, 0, .78);
 }
 .project-close-popover {
-  position: fixed;
-  inset: 16px auto auto 16px;
+  position: fixed !important;
+  inset: 16px auto auto 16px !important;
+  z-index: 2147483647 !important;
   width: 38px;
   height: 38px;
   margin: 0;
