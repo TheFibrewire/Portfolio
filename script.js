@@ -22,7 +22,7 @@ function escapeHTML(value) {
 }
 
 async function loadJSON(path) {
-  const response = await fetch(path);
+  const response = await fetch(`${path}?v=20261231-1222`);
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
   return response.json();
 }
