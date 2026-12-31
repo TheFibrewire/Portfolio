@@ -9,7 +9,7 @@ Edit `content.json` to manage project tiles.
 - `thumbnail` — path to the tile image.
 - `documentPdf` — path to the full project PDF displayed when the tile is opened.
 - `description` — tile summary and detail introduction.
-- `source` — source or organization shown on the tile and detail.
+- `source` — source or organization shown as the project subheading on the tile and detail.
 
 To add a project:
 
@@ -18,4 +18,4 @@ To add a project:
 3. Duplicate a project object in `projects`.
 4. Change the values, thumbnail path and `documentPdf` path.
 
-Project source documents are not downloaded by the site. The first project tile opens the full Alarm Assistance UX design PDF in a page-by-page viewer.
+Project source documents are not downloaded by the site. The first project tile opens a large project cover and the full Alarm Assistance UX design PDF in a page-by-page viewer.

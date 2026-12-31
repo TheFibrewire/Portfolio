@@ -121,6 +121,12 @@ document.getElementById("resume-download").addEventListener("click", downloadRes
 
 async function openProject(project) {
   document.getElementById("dialog-title").textContent = project.title;
+  document.getElementById("dialog-type").textContent = project.type;
+  document.getElementById("dialog-source").textContent = project.source;
+  document.getElementById("dialog-description").textContent = project.description;
+  const cover = document.getElementById("dialog-cover");
+  cover.src = project.thumbnail;
+  cover.alt = `${project.title} project cover`;
   const pages = document.getElementById("document-pages");
   pages.innerHTML = "";
   dialog.showModal();
@@ -146,6 +152,7 @@ async function openProject(project) {
     }
   } catch (error) {
     console.error(error);
+    pages.innerHTML = `<p class="document-error">The full design document could not be opened. ${escapeHTML(error.message)}</p>`;
   }
 }
 
@@ -158,6 +165,7 @@ function renderWorks(data) {
         <img src="${escapeHTML(project.thumbnail)}" alt="${escapeHTML(project.title)} thumbnail">
         <span class="project-type">${escapeHTML(project.type)}</span>
         <h2>${escapeHTML(project.title)}</h2>
+        <span class="project-source">${escapeHTML(project.source)}</span>
         <p>${escapeHTML(project.description)}</p>
         <span class="project-action">View full design document →</span>
       </button>
