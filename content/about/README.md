@@ -3,12 +3,14 @@
 Edit `content.json` to change the About page.
 
 - `name`, `role`, `location` — shown in the header and hero.
-- `introduction` — short hero paragraph.
 - `executiveProfile` — long profile paragraph.
-- `profilePicture` — path to the image. The default is `assets/profile-picture/profile-picture.svg`.
-- `resumePdf` — path to the PDF download. The default is `assets/about/abraham_dipin_jacob_resume.pdf`.
+- `phone`, `email` — contact line shown under the name.
+- `profilePicture` — path to the image. The default is `assets/profile-picture/profile-picture.png`.
 - `education` — degree and school.
 - `responsibilities` — array of roles. Duplicate an object to add another role.
-- `awards` — array of recognition. Duplicate an object to add another award.
+- `header` — exact resume line for each role and period.
+- `awards` — array of exact recognition lines. Duplicate an object to add another award.
+
+The Download resume PDF button generates a PDF from this JSON. Do not maintain a separate resume PDF.
 
 Keep valid JSON: double quotes, commas between objects and no trailing comma.

@@ -5,6 +5,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.m
 const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
 const dialog = document.getElementById("project-dialog");
+let aboutData;
 
 function showTab(tabName) {
   tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === tabName));
@@ -31,48 +32,102 @@ async function loadJSON(path) {
 }
 
 function renderAbout(data) {
+  aboutData = data;
   document.title = `${data.name} | ${data.role}`;
   document.getElementById("brand-name").textContent = data.name;
   document.getElementById("brand-role").textContent = data.role;
   document.getElementById("hero-name").textContent = data.name;
   document.getElementById("hero-eyebrow").textContent = data.role;
-  document.getElementById("hero-location").textContent = data.location;
-  document.getElementById("intro-text").textContent = data.introduction;
+  document.getElementById("hero-contact").textContent = `${data.location}  |  ${data.phone}  |  ${data.email}`;
   document.getElementById("executive-profile").textContent = data.executiveProfile;
   document.getElementById("education-school").textContent = data.education.school;
   document.getElementById("education-title").textContent = data.education.degree;
   document.getElementById("footer-name").textContent = data.name;
   document.getElementById("profile-image").src = data.profilePicture;
-  document.getElementById("resume-download").href = data.resumePdf;
 
   document.getElementById("awards-list").innerHTML = data.awards.map(award =>
-    `<article><strong>${escapeHTML(award.title)}</strong><span>${escapeHTML(award.organization)}</span></article>`
+    `<article><strong>${escapeHTML(award.text)}</strong></article>`
   ).join("");
 
   document.getElementById("experience-list").innerHTML = data.responsibilities.map(item => `
     <article class="experience">
       <div class="experience-date">${escapeHTML(item.period)}</div>
       <div>
-        <h3>${escapeHTML(item.role)} · ${escapeHTML(item.organization)}</h3>
-        <p class="experience-company">${escapeHTML(item.location)}</p>
+        <h3>${escapeHTML(item.header)}</h3>
+        ${item.subheading ? `<p class="experience-company">${escapeHTML(item.subheading)}</p>` : ""}
         <ul>${item.items.map(text => `<li>${escapeHTML(text)}</li>`).join("")}</ul>
       </div>
     </article>
   `).join("");
 }
 
+function addPDFText(doc, text, x, y, maxWidth, lineHeight) {
+  const lines = doc.splitTextToSize(text, maxWidth);
+  doc.text(lines, x, y);
+  return y + lines.length * lineHeight;
+}
+
+function downloadResume() {
+  if (!aboutData || !window.jspdf) return;
+  const doc = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
+  const left = 48;
+  const width = 499;
+  let y = 52;
+  const lineHeight = 13;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
+  y = addPDFText(doc, aboutData.name, left, y, width, lineHeight) + 8;
+  doc.setFontSize(11);
+  y = addPDFText(doc, aboutData.role, left, y, width, lineHeight) + 5;
+  doc.setFont("helvetica", "normal");
+  y = addPDFText(doc, `${aboutData.location}  |  ${aboutData.phone}  |  ${aboutData.email}`, left, y, width, lineHeight) + 18;
+
+  const section = (heading, text) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    y = addPDFText(doc, heading, left, y, width, lineHeight) + 5;
+    doc.setFont("helvetica", "normal");
+    y = addPDFText(doc, text, left, y, width, lineHeight) + 15;
+  };
+
+  section("Executive Profile", aboutData.executiveProfile);
+  section("Education", `${aboutData.education.degree}\n${aboutData.education.school}`);
+  doc.setFont("helvetica", "bold");
+  y = addPDFText(doc, "Current Responsibilities", left, y, width, lineHeight) + 8;
+  aboutData.responsibilities.forEach(item => {
+    doc.setFont("helvetica", "bold");
+    y = addPDFText(doc, item.header, left, y, width, lineHeight) + 3;
+    doc.setFont("helvetica", "normal");
+    if (item.subheading) y = addPDFText(doc, item.subheading, left, y, width, lineHeight) + 3;
+    item.items.forEach(text => {
+      y = addPDFText(doc, text, left, y, width, lineHeight) + 7;
+      if (y > 770) {
+        doc.addPage();
+        y = 52;
+      }
+    });
+    y += 8;
+  });
+  doc.setFont("helvetica", "bold");
+  y = addPDFText(doc, "Recognition & Awards", left, y, width, lineHeight) + 8;
+  doc.setFont("helvetica", "normal");
+  aboutData.awards.forEach(award => {
+    y = addPDFText(doc, award.text, left, y, width, lineHeight) + 7;
+  });
+  doc.save("Abraham_Dipin_Jacob_Resume.pdf");
+}
+
+document.getElementById("resume-download").addEventListener("click", downloadResume);
+
 async function openProject(project) {
-  document.getElementById("dialog-source").textContent = `Source: ${project.source}`;
   document.getElementById("dialog-title").textContent = project.title;
-  const status = document.getElementById("document-status");
   const pages = document.getElementById("document-pages");
-  status.textContent = "Loading full design document…";
   pages.innerHTML = "";
   dialog.showModal();
 
   try {
     const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
-    status.textContent = `${pdf.numPages} pages · Full design document`;
     const dpr = window.devicePixelRatio || 1;
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
       const page = await pdf.getPage(pageNumber);
@@ -89,7 +144,6 @@ async function openProject(project) {
     }
   } catch (error) {
     console.error(error);
-    status.textContent = "The full design document could not be displayed.";
   }
 }
 
@@ -103,7 +157,6 @@ function renderWorks(data) {
         <span class="project-type">${escapeHTML(project.type)}</span>
         <h2>${escapeHTML(project.title)}</h2>
         <p>${escapeHTML(project.description)}</p>
-        <span class="project-source">Source: ${escapeHTML(project.source)}</span>
         <span class="project-action">View full design document →</span>
       </button>
     </article>
@@ -143,7 +196,7 @@ async function initialize() {
     renderContact(contact);
   } catch (error) {
     console.error(error);
-    document.getElementById("intro-text").textContent = "Content could not be loaded. Serve the site through GitHub Pages or a local web server.";
+    document.getElementById("hero-contact").textContent = "Content could not be loaded. Serve the site through GitHub Pages or a local web server.";
   }
 }
 

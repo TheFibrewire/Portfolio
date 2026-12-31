@@ -26,15 +26,14 @@
         <div class="hero-copy">
           <p class="eyebrow" id="hero-eyebrow">Senior Advanced UX Designer</p>
           <h1 id="about-title"><span id="hero-name">Abraham Dipin Jacob</span></h1>
-          <p id="hero-location" class="location"></p>
-          <p id="intro-text" class="lead"></p>
+          <p id="hero-contact" class="location"></p>
           <div class="hero-actions">
-            <a id="resume-download" class="button primary" href="assets/about/abraham_dipin_jacob_resume.pdf" download>Download resume PDF</a>
+            <button id="resume-download" class="button primary" type="button">Download resume PDF</button>
             <button class="button secondary" data-tab-target="my-works">View my works</button>
           </div>
         </div>
         <div class="portrait">
-          <img id="profile-image" src="assets/profile-picture/profile-picture.svg" alt="Profile picture">
+          <img id="profile-image" src="assets/profile-picture/profile-picture.png" alt="Profile picture">
         </div>
       </div>
 
@@ -46,15 +45,11 @@
         <p id="executive-profile" class="profile-copy"></p>
       </section>
 
-      <section class="about-content split-section" aria-labelledby="education-title">
+      <section class="about-content" aria-labelledby="education-title">
         <div>
           <p class="eyebrow">Education</p>
           <h2 id="education-title">Master of Design</h2>
           <p id="education-school"></p>
-        </div>
-        <div>
-          <p class="eyebrow">Recognition</p>
-          <div id="awards-list" class="award-list"></div>
         </div>
       </section>
 
@@ -64,6 +59,14 @@
           <h2 id="experience-title">Experience</h2>
         </div>
         <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section class="about-content" aria-labelledby="awards-title">
+        <div class="section-heading">
+          <p class="eyebrow">Recognition</p>
+          <h2 id="awards-title">Recognition & Awards</h2>
+        </div>
+        <div id="awards-list" class="award-list"></div>
       </section>
     </section>
 
@@ -96,12 +99,11 @@
 
   <dialog id="project-dialog" class="project-dialog document-dialog">
     <button id="dialog-close" class="dialog-close" aria-label="Close project details">×</button>
-    <p id="dialog-source" class="dialog-source"></p>
     <h2 id="dialog-title"></h2>
-    <p id="document-status" class="document-status">Loading full design document…</p>
     <div id="document-pages" class="document-pages" aria-label="Full project design document"></div>
   </dialog>
 
+  <script src="assets/vendor/jspdf/jspdf.umd.min.js"></script>
   <script type="module" src="script.js"></script>
 </body>
 </html>

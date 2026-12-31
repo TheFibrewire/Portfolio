@@ -21,15 +21,11 @@ Open the `README.md` inside each folder for exact field instructions.
 
 ## Profile picture
 
-Replace `assets/profile-picture/profile-picture.svg` with your photo, or add a JPG/PNG and update `profilePicture` in `content/about/content.json`.
+Replace `assets/profile-picture/profile-picture.png` with your photo, or add a JPG/PNG and update `profilePicture` in `content/about/content.json`.
 
 ## Resume PDF
 
-The current About resume download uses:
-
-`assets/about/abraham_dipin_jacob_resume.pdf`
-
-Replace that PDF with a newer PDF and keep the same filename, or update `resumePdf` in the About JSON.
+The Download resume PDF button generates the PDF directly from `content/about/content.json`. Edit the About JSON and the website and downloaded PDF use the same text.
 
 ## Add more projects
 
