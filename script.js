@@ -1,3 +1,7 @@
+import * as pdfjsLib from "./assets/vendor/pdfjs/pdf.min.mjs";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.mjs";
+
 const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
 const dialog = document.getElementById("project-dialog");
@@ -57,16 +61,36 @@ function renderAbout(data) {
   `).join("");
 }
 
-function openProject(project) {
-  document.getElementById("dialog-thumbnail").src = project.thumbnail;
-  document.getElementById("dialog-thumbnail").alt = `${project.title} thumbnail`;
+async function openProject(project) {
   document.getElementById("dialog-source").textContent = `Source: ${project.source}`;
   document.getElementById("dialog-title").textContent = project.title;
-  document.getElementById("dialog-description").textContent = project.description;
-  document.getElementById("dialog-highlights").innerHTML = project.highlights.map(item =>
-    `<li>${escapeHTML(item)}</li>`
-  ).join("");
+  const status = document.getElementById("document-status");
+  const pages = document.getElementById("document-pages");
+  status.textContent = "Loading full design document…";
+  pages.innerHTML = "";
   dialog.showModal();
+
+  try {
+    const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
+    status.textContent = `${pdf.numPages} pages · Full design document`;
+    const dpr = window.devicePixelRatio || 1;
+    for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+      const page = await pdf.getPage(pageNumber);
+      const viewport = page.getViewport({ scale: 1.35 * dpr });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.setAttribute("aria-label", `Document page ${pageNumber}`);
+      pages.appendChild(canvas);
+      await page.render({
+        canvasContext: canvas.getContext("2d"),
+        viewport
+      }).promise;
+    }
+  } catch (error) {
+    console.error(error);
+    status.textContent = "The full design document could not be displayed.";
+  }
 }
 
 function renderWorks(data) {
@@ -80,7 +104,7 @@ function renderWorks(data) {
         <h2>${escapeHTML(project.title)}</h2>
         <p>${escapeHTML(project.description)}</p>
         <span class="project-source">Source: ${escapeHTML(project.source)}</span>
-        <span class="project-action">View project details →</span>
+        <span class="project-action">View full design document →</span>
       </button>
     </article>
   `).join("");
@@ -105,6 +129,7 @@ document.getElementById("dialog-close").addEventListener("click", () => dialog.c
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
+document.getElementById("document-pages").addEventListener("contextmenu", event => event.preventDefault());
 
 async function initialize() {
   try {
@@ -126,3 +151,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 const initialTab = location.hash.slice(1);
 if (["about", "my-works", "contact"].includes(initialTab)) showTab(initialTab);
 initialize();
+

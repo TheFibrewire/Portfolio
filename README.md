@@ -14,7 +14,7 @@ A static, dark-theme portfolio with editable JSON content.
 Each section owns its JSON and instructions:
 
 - `content/about/` — About profile, resume link, education, responsibilities and awards.
-- `content/my-works/` — project tiles, thumbnails, descriptions, sources and detail highlights.
+- `content/my-works/` — project tiles, thumbnails, descriptions, sources and full project PDF paths.
 - `content/contact/` — email, phone and location links.
 
 Open the `README.md` inside each folder for exact field instructions.
@@ -33,7 +33,7 @@ Replace that PDF with a newer PDF and keep the same filename, or update `resumeP
 
 ## Add more projects
 
-Duplicate a project object in `content/my-works/content.json`. Add its thumbnail to `assets/my works/<project-folder>/`, then update the JSON. Project files are not downloaded by the site.
+Duplicate a project object in `content/my-works/content.json`. Add its thumbnail and full project PDF to `assets/my works/<project-folder>/`, then update the JSON. Project PDFs are displayed in a page-by-page viewer with no download control.
 
 ## Preview locally
 

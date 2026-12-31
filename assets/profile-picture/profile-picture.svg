@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
-  <rect width="800" height="800" fill="#202924"/>
-  <circle cx="400" cy="285" r="140" fill="#9be7c8"/>
-  <path d="M135 760c25-180 120-280 265-280s240 100 265 280" fill="#9be7c8"/>
-  <text x="400" y="430" text-anchor="middle" fill="#0a0d0c" font-family="Arial" font-size="160" font-weight="700">ADJ</text>
-</svg>

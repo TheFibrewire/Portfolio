@@ -250,6 +250,10 @@ h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); }
   border-radius: 14px;
   box-shadow: var(--shadow);
 }
+.document-dialog {
+  width: min(980px, calc(100% - 32px));
+  padding: 28px;
+}
 .project-dialog::backdrop { background: rgba(0, 0, 0, .78); }
 .project-dialog img {
   width: 100%;
@@ -276,6 +280,20 @@ h2 { font-size: clamp(1.8rem, 4vw, 3.2rem); }
 .project-dialog > p:not(.dialog-source) { color: #cad2ce; }
 .project-dialog ul { padding-left: 20px; color: #cad2ce; }
 .project-dialog li + li { margin-top: 8px; }
+.document-status { color: var(--muted); }
+.document-pages {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+  user-select: none;
+}
+.document-pages canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
 footer {
   padding: 28px clamp(24px, 6vw, 92px);
   color: var(--muted);
