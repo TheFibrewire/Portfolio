@@ -3,6 +3,7 @@ const panels = document.querySelectorAll(".tab-panel");
 let aboutData;
 let worksData;
 const projectDialog = document.getElementById("project-dialog");
+const projectClosePopover = document.getElementById("project-close-popover");
 
 function showTab(tabName) {
   tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.tab === tabName));
@@ -29,10 +30,14 @@ function showProjectPage(project, pushHistory = true) {
   cover.alt = `${project.title} project cover`;
   if (pushHistory) history.pushState(null, "", `#project/${projectSlug(project)}`);
   projectDialog.showModal();
+  if (typeof projectClosePopover.showPopover === "function") projectClosePopover.showPopover();
   renderProjectPDF(project);
 }
 
 function closeProject() {
+  if (typeof projectClosePopover.hidePopover === "function" && projectClosePopover.matches(":popover-open")) {
+    projectClosePopover.hidePopover();
+  }
   if (projectDialog.open) projectDialog.close();
   history.replaceState(null, "", "#my-works");
   showTab("my-works");

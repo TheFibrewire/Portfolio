@@ -110,7 +110,6 @@
   </footer>
 
   <dialog id="project-dialog" class="project-dialog project-page" aria-labelledby="project-page-title">
-    <button id="project-close" class="project-close" aria-label="Close project">×</button>
     <div class="project-page-header">
       <p id="project-page-type" class="dialog-type"></p>
       <h1 id="project-page-title"></h1>
@@ -121,6 +120,10 @@
     <h2 class="document-heading">Full design document</h2>
     <div id="document-pages" class="document-pages" aria-label="Full project design document"></div>
   </dialog>
+
+  <div id="project-close-popover" popover="manual" class="project-close-popover">
+    <button id="project-close" class="project-close" aria-label="Close project">×</button>
+  </div>
 
   <script src="assets/vendor/pdfjs/pdf.min.js?v=20261231-1222"></script>
   <script src="assets/vendor/jspdf/jspdf.umd.min.js?v=20261231-1222"></script>

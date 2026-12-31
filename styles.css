@@ -273,11 +273,19 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
 .project-page::backdrop {
   background: rgba(0, 0, 0, .78);
 }
-.project-close {
+.project-close-popover {
   position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 2147483647;
+  inset: 16px auto auto 16px;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+.project-close {
+  position: static;
   display: block;
   width: 38px;
   height: 38px;
