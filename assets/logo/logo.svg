@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-  <rect width="80" height="80" rx="12" fill="#202924"/>
-  <text x="40" y="50" text-anchor="middle" fill="#9be7c8" font-family="Arial" font-size="28" font-weight="700">LOGO</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">DJ logo</title>
+  <desc id="desc">Minimal geometric green DJ lettermark.</desc>
+  <rect width="640" height="320" fill="none"/>
+  <g fill="#168A45">
+    <path d="M92 72h132c58 0 96 36 96 88s-38 88-96 88H92V72zm54 48v80h77c29 0 47-16 47-40s-18-40-47-40h-77z"/>
+    <path d="M388 72h54v119c0 39-27 65-68 65h-73l30-48h38c13 0 19-7 19-20V72z"/>
+  </g>
 </svg>
