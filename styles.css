@@ -145,6 +145,16 @@ h2 { font-size: clamp(1.55rem, 3vw, 2.35rem); }
   color: #cad2ce;
   font-size: 1.08rem;
 }
+.education-degree {
+  margin: 0 0 8px;
+  color: #cad2ce;
+  font-size: 1.08rem;
+  font-weight: 400;
+}
+#education-school {
+  margin: 0;
+  color: var(--muted);
+}
 .split-section {
   display: grid;
   grid-template-columns: 1fr 1fr;

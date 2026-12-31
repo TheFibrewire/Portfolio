@@ -144,7 +144,7 @@ function downloadResume() {
 
   section("Executive Profile", aboutData.executiveProfile);
   doc.setFont("helvetica", "bold");
-  y = addPDFText(doc, "Current Responsibilities", left, y, width, lineHeight) + 8;
+  y = addPDFText(doc, "Experience", left, y, width, lineHeight) + 8;
   aboutData.responsibilities.forEach(item => {
     doc.setFont("helvetica", "bold");
     y = addPDFText(doc, item.header, left, y, width, lineHeight) + 3;
@@ -161,7 +161,7 @@ function downloadResume() {
   });
   section("Education", `${aboutData.education.degree}\n${aboutData.education.school}`);
   doc.setFont("helvetica", "bold");
-  y = addPDFText(doc, "Recognition & Awards", left, y, width, lineHeight) + 8;
+  y = addPDFText(doc, "Recognitions", left, y, width, lineHeight) + 8;
   doc.setFont("helvetica", "normal");
   aboutData.awards.forEach(award => {
     y = addPDFText(doc, award.text, left, y, width, lineHeight) + 7;
