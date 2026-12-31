@@ -1,5 +1,6 @@
 const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
+const CACHE_VERSION = "20261231-1601";
 let aboutData;
 let worksData;
 const projectDialog = document.getElementById("project-dialog");
@@ -71,8 +72,14 @@ function escapeHTML(value) {
   return element.innerHTML;
 }
 
+function cacheBustURL(value) {
+  const url = value ?? "";
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${CACHE_VERSION}`;
+}
+
 async function loadJSON(path) {
-  const response = await fetch(`${path}?v=20261231-1222`);
+  const response = await fetch(cacheBustURL(path));
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
   return response.json();
 }
@@ -88,7 +95,7 @@ function renderAbout(data) {
   document.getElementById("education-school").textContent = data.education.school;
   document.getElementById("education-title").textContent = data.education.degree;
   document.getElementById("footer-name").textContent = data.name;
-  document.getElementById("profile-image").src = data.profilePicture;
+  document.getElementById("profile-image").src = cacheBustURL(data.profilePicture);
 
   document.getElementById("awards-list").innerHTML = data.awards.map(award =>
     `<article>${escapeHTML(award.text)}</article>`
@@ -171,9 +178,9 @@ async function renderProjectPDF(project) {
 
   try {
     if (!window.pdfjsLib) throw new Error("PDF.js could not be loaded.");
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.js";
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = cacheBustURL("./assets/vendor/pdfjs/pdf.worker.min.js");
     const pdfjsLib = window.pdfjsLib;
-    const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
+    const pdf = await pdfjsLib.getDocument(cacheBustURL(project.documentPdf)).promise;
     pages.innerHTML = "";
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pageWidth = Math.min(document.getElementById("document-pages").clientWidth, 1400);
@@ -206,7 +213,7 @@ function renderWorks(data) {
   grid.innerHTML = data.projects.map((project, index) => `
     <article class="project-card">
       <button class="project-open" data-project="${index}" aria-label="Open ${escapeHTML(project.title)} details">
-        <img src="${escapeHTML(project.thumbnail)}" alt="${escapeHTML(project.title)} thumbnail">
+        <img src="${escapeHTML(cacheBustURL(project.thumbnail))}" alt="${escapeHTML(project.title)} thumbnail">
         <span class="project-type">${escapeHTML(project.type)}</span>
         <h2>${escapeHTML(project.title)}</h2>
         <span class="project-source">${escapeHTML(project.source)}</span>
