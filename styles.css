@@ -46,10 +46,10 @@ button, a { font: inherit; }
 .brand-logo {
   display: grid;
   place-items: center;
-  width: 38px;
+  width: 58px;
   height: 38px;
   overflow: hidden;
-  background: #202924;
+  background: #f2f5f3;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
