@@ -1,7 +1,3 @@
-import * as pdfjsLib from "./assets/vendor/pdfjs/pdf.min.mjs";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.mjs";
-
 const tabs = document.querySelectorAll(".nav-link");
 const panels = document.querySelectorAll(".tab-panel");
 const dialog = document.getElementById("project-dialog");
@@ -127,6 +123,9 @@ async function openProject(project) {
   dialog.showModal();
 
   try {
+    if (!window.pdfjsLib) throw new Error("PDF.js could not be loaded.");
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = "./assets/vendor/pdfjs/pdf.worker.min.js";
+    const pdfjsLib = window.pdfjsLib;
     const pdf = await pdfjsLib.getDocument(project.documentPdf).promise;
     const dpr = window.devicePixelRatio || 1;
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
