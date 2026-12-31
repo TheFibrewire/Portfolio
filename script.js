@@ -91,7 +91,7 @@ function renderAbout(data) {
   document.getElementById("profile-image").src = data.profilePicture;
 
   document.getElementById("awards-list").innerHTML = data.awards.map(award =>
-    `<article><strong>${escapeHTML(award.text)}</strong></article>`
+    `<article>${escapeHTML(award.text)}</article>`
   ).join("");
 
   document.getElementById("experience-list").innerHTML = data.responsibilities.map(item => `
@@ -167,7 +167,7 @@ document.getElementById("resume-download").addEventListener("click", downloadRes
 
 async function renderProjectPDF(project) {
   const pages = document.getElementById("document-pages");
-  pages.innerHTML = `<p class="document-loading" role="status" aria-live="polite"><span class="document-spinner" aria-hidden="true"></span><span>Loading PDF...</span></p>`;
+  pages.innerHTML = `<p class="document-loading" role="status" aria-live="polite"><span class="document-spinner" aria-hidden="true"></span><span>Loading</span></p>`;
 
   try {
     if (!window.pdfjsLib) throw new Error("PDF.js could not be loaded.");
